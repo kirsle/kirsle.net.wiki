@@ -74,12 +74,12 @@ Rough draft of a comparison of features between my RiveScript language and Wilco
 * **Choices**
   * RiveScript: `+ what is your (home|office|cell) phone number`
   * ChatScript: `?: (you [swim ride fish]) I do.`
-  * ChatScript: `?: (you [eat ingest "binge and purge" (feed my face)] *~2 meat) I love meat.
+  * ChatScript: `?: (you [eat ingest "binge and purge" (feed my face)] *~2 meat) I love meat.`
     * Functionally the same. RiveScript example of that last one:
     * `+ you (eat|ingest|binge and purge|feed my face) * meat`
 
 * **Optional Words**
-  * RiveScript: `+ what is your [home|office|cell] number`
+  * RiveScript: `+ how hot is # [degree|deg] fahrenheight`
   * ChatScript: `?: (how hot is ~number {degree deg} Fahrenheit) Sounds hot.`
 
 * **Randomized Output**
