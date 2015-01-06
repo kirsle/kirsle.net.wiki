@@ -7,6 +7,8 @@ Rough draft of a comparison of features between my RiveScript language and Wilco
 
 **In general:** ChatScript is a more sophisticated scripting language capable of more Turing-complete-like functionality, whereas RiveScript is a parsed, line-delimited language. ChatScript can combine all of its various rules in complicated ways that RiveScript can't compete with. However, a lot of those core building blocks have equivalents in RiveScript and other things, like WordNet rules, could be used in RiveScript without the need to bolt on an external library.
 
+A converter program could be written to translate RiveScript into ChatScript, but not the other way around. ChatScript is capable of complicated replies that can't be represented equally in RiveScript.
+
 - - -
 
 **Comparison of features that are similar in both languages.**
