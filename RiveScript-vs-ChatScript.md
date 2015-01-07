@@ -153,3 +153,23 @@ These could also be implemented in a RiveScript bot by using arrays, for the mos
   * RiveScript can match numbers in wildcards by using a `#` symbol instead of `*`
   * Example: `+ what is # plus #`
   * Thus no need for a `~number` equivalent to what ChatScript has.
+
+- - -
+
+**Possible feature additions for RiveScript**
+
+Some of the things ChatScript does (that RiveScript doesn't) could be added to RiveScript in a backwards compatible way:
+
+* Support embedding arrays inside other arrays: `! array food = @meat @dessert lasagna @vegetables @fruit`
+  * Arrays would be expanded as they are (e.g. spaces vs. pipe separators won't be an issue; the contents of the embedded array will be included verbatim regardless of the separator used in the current `!array` line).
+  * Would be recommended for developers to include all such arrays in the same file together, as an error should be raised if an array tries to include another that hasn't yet been discovered by the parser.
+* Support ranged wildcards of all types to be up to par with (and surpass?) ChatScript:
+  * `*, #, _` will still match one-or-more things.
+  * `*3` would match exactly 3 words (`/(.+?){3}`), same for `#` and `_`
+  * `*~3` would match one to three words (`/(.+?){1,3}`)
+  * `*4~6` would match 4 to 6 words (`/(.+?){4,6}`) -- TBD: does ChatScript do this?
+
+And some maybe's:
+
+* Have something akin to `<rawstar1>` or maybe `<cap1>` (to borrow from SuperScript) that would output the raw captured star, with `<star1>` behaving how it currently does. This is a *maybe* because using UTF-8 mode already accomplishes this with the existing `<star1>` tag, but in UTF-8 mode there's no tag to get the stripped version.
+* Add an `<expr>` tag for more arbitrary mathematical expressions? Something like, `<expr target=2 + <get a> * 20 / <get b>>` would be equivalent to `$target = 2 + $a * 20 / $b`
